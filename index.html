@@ -551,6 +551,7 @@
         document.getElementById('fechaNacimiento').value,
         document.getElementById('nacionalidad').value.toUpperCase(),
         document.getElementById('correo').value.toUpperCase(),
+        document.getElementById('telefono').value.replace(/[^0-9]/g, '') // Nº TELEFONO (columna 27)
         document.getElementById('tipoVivienda').value.toUpperCase(),
         document.getElementById('direccionCompleta').value.toUpperCase(),
         document.getElementById('piso').value.toUpperCase(),
@@ -567,7 +568,7 @@
         "", // TÉCNICO (Vacío por defecto al registrar)
         "", // OBSERVACIONES (Vacío por defecto al registrar)
         "", // FEC_INSTALACION (Vacío por defecto al registrar)
-        document.getElementById('telefono').value.replace(/[^0-9]/g, '') // Nº TELEFONO (columna 27)
+       
       ];
 
       try {
@@ -847,10 +848,10 @@ PRECIO: ${document.getElementById('precio').value}`;
 
       const headers = [
         "FECHA Y HORA", "ASESOR", "ORIGEN DE VENTA", "NOMBRES COMPLETOS", "TIPO DOC.", "NRO. DOC.",
-        "LUGAR NACIMIENTO", "FECHA NACIMIENTO", "NACIONALIDAD", "CORREO",
+        "LUGAR NACIMIENTO", "FECHA NACIMIENTO", "NACIONALIDAD", "CORREO", "Nº TELEFONO",
         "TIPO VIVIENDA", "DIRECCIÓN COMPLETA", "PISO", "INTERIOR", "DISTRITO",
         "PROVINCIA", "DEPARTAMENTO", "LATITUD Y", "LONGITUD X", "ATAQUE", "OFERTA", "PRECIO",
-        "ESTADO", "TECNICO", "OBSERVACIONES", "FEC_INSTALACION", "Nº TELEFONO"
+        "ESTADO", "TECNICO", "OBSERVACIONES", "FEC_INSTALACION", 
       ];
 
       const exportData = filtered.map(r => [
@@ -864,23 +865,24 @@ PRECIO: ${document.getElementById('precio').value}`;
         r[7] || '',   // Fecha Nacimiento
         r[8] || '',   // Nacionalidad
         r[9] || '',   // Correo
-        r[10] || '',  // Tipo Vivienda
-        r[11] || '',  // Dirección Completa
-        r[12] || '',  // Piso
-        r[13] || '',  // Interior
-        r[14] || '',  // Distrito
-        r[15] || '',  // Provincia
-        r[16] || '',  // Departamento
-        r[17] || '',  // Latitud Y
-        r[18] || '',  // Longitud X
-        r[19] || '',  // Ataque
-        r[20] || '',  // Oferta
-        r[21] || '',  // Precio
-        r[22] || '',  // Estado
-        r[23] || '',  // Técnico
-        r[24] || '',  // Observaciones
-        r[25] || '',  // fec_instalacion
-        r[26] || ''   // Nº Telefono
+        r[10] || ''   // Nº Telefono
+        r[11] || '',  // Tipo Vivienda
+        r[12] || '',  // Dirección Completa
+        r[13] || '',  // Piso
+        r[14] || '',  // Interior
+        r[15] || '',  // Distrito
+        r[16] || '',  // Provincia
+        r[17] || '',  // Departamento
+        r[18] || '',  // Latitud Y
+        r[19] || '',  // Longitud X
+        r[20] || '',  // Ataque
+        r[21] || '',  // Oferta
+        r[22] || '',  // Precio
+        r[23] || '',  // Estado
+        r[24] || '',  // Técnico
+        r[25] || '',  // Observaciones
+        r[26] || '',  // fec_instalacion
+        
       ]);
 
       const ws = XLSX.utils.aoa_to_sheet([headers, ...exportData]);
