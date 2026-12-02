@@ -551,7 +551,7 @@
         document.getElementById('fechaNacimiento').value,
         document.getElementById('nacionalidad').value.toUpperCase(),
         document.getElementById('correo').value.toUpperCase(),
-        document.getElementById('telefono').value.replace(/[^0-9]/g, '') // Nº TELEFONO (columna 27)
+        document.getElementById('telefono').value.replace(/[^0-9]/g, ''), //  Nº TELEFONO (columna 11)
         document.getElementById('tipoVivienda').value.toUpperCase(),
         document.getElementById('direccionCompleta').value.toUpperCase(),
         document.getElementById('piso').value.toUpperCase(),
@@ -682,12 +682,12 @@ PRECIO: ${document.getElementById('precio').value}`;
 
         const docTipo = r[4] || '';
         const docNum = r[5] || '';
-        const dist = r[14] || '';
-        const prov = r[15] || '';
-        const oferta = r[20] || '';
-        const precio = r[21] || '';
-        const estadoVal = r[22] || '-';
-        const tecnicoVal = r[23] || '-';
+        const dist = r[15] || '';
+        const prov = r[16] || '';
+        const oferta = r[21] || '';
+        const precio = r[22] || '';
+        const estadoVal = r[23] || '-';
+        const tecnicoVal = r[24] || '-';
 
         const docTexto = formatDocVal(docTipo, docNum);
         const estadoBadgeClass = getEstadoBadgeStyle(estadoVal);
@@ -719,7 +719,7 @@ PRECIO: ${document.getElementById('precio').value}`;
 
       recordsData.forEach(r => {
         if (r[1]) asesoresSet.add(r[1]);
-        const estadoVal = r[22];
+        const estadoVal = r[23];
         if (estadoVal) estadosSet.add(estadoVal);
       });
 
@@ -758,7 +758,7 @@ PRECIO: ${document.getElementById('precio').value}`;
       const filtered = recordsData.filter(r => {
         const fechaHoraCelda = String(r[0] || '');
         const docCelda = String(r[5] || '').toUpperCase();
-        const estCelda = String(r[22] || '');
+        const estCelda = String(r[23] || '');
 
         const matchesFecha = !fechaFormateada || fechaHoraCelda.includes(fechaFormateada);
         const matchesAse = !aseFilter || r[1] === aseFilter;
@@ -779,12 +779,12 @@ PRECIO: ${document.getElementById('precio').value}`;
 
         const docTipo = r[4] || '';
         const docNum = r[5] || '';
-        const dist = r[14] || '';
-        const prov = r[15] || '';
-        const oferta = r[20] || '';
-        const precio = r[21] || '';
-        const estadoVal = r[22] || '-';
-        const tecnicoVal = r[23] || '-';
+        const dist = r[15] || '';
+        const prov = r[16] || '';
+        const oferta = r[21] || '';
+        const precio = r[22] || '';
+        const estadoVal = r[23] || '-';
+        const tecnicoVal = r[24] || '-';
 
         const docTexto = formatDocVal(docTipo, docNum);
         const estadoBadgeClass = getEstadoBadgeStyle(estadoVal);
@@ -831,7 +831,7 @@ PRECIO: ${document.getElementById('precio').value}`;
       const filtered = recordsData.filter(r => {
         const fechaHoraCelda = String(r[0] || '');
         const docCelda = String(r[5] || '').toUpperCase();
-        const estCelda = String(r[22] || '');
+        const estCelda = String(r[23] || '');
 
         const matchesFecha = !fechaFormateada || fechaHoraCelda.includes(fechaFormateada);
         const matchesAse = !aseFilter || r[1] === aseFilter;
@@ -865,7 +865,7 @@ PRECIO: ${document.getElementById('precio').value}`;
         r[7] || '',   // Fecha Nacimiento
         r[8] || '',   // Nacionalidad
         r[9] || '',   // Correo
-        r[10] || ''   // Nº Telefono
+        r[10] || '',  // Nº Telefono
         r[11] || '',  // Tipo Vivienda
         r[12] || '',  // Dirección Completa
         r[13] || '',  // Piso
@@ -896,7 +896,7 @@ PRECIO: ${document.getElementById('precio').value}`;
       const r = JSON.parse(decodeURIComponent(jsonStr));
       const container = document.getElementById('modalDetailContent');
       
-      const estadoVal = r[22] || '-';
+      const estadoVal = r[23] || '-';
       const estadoBadgeClass = getEstadoBadgeStyle(estadoVal);
       
       container.innerHTML = `
@@ -913,26 +913,26 @@ PRECIO: ${document.getElementById('precio').value}`;
           <div><strong class="text-slate-500">FECHA NACIMIENTO:</strong> ${r[7] || '-'}</div>
           <div><strong class="text-slate-500">NACIONALIDAD:</strong> ${r[8] || '-'}</div>
           <div><strong class="text-slate-500">CORREO:</strong> ${r[9] || '-'}</div>
-          <div><strong class="text-slate-500">Nº TELÉFONO:</strong> ${r[26] || '-'}</div>
+          <div><strong class="text-slate-500">Nº TELÉFONO:</strong> ${r[10] || '-'}</div>
 
           <div class="md:col-span-2 border-t pt-2 mt-1 font-bold text-slate-800 uppercase text-[11px] tracking-wider">Dirección & Ubicación</div>
-          <div><strong class="text-slate-500">TIPO VIVIENDA:</strong> ${r[10] || '-'}</div>
-          <div><strong class="text-slate-500">PISO / INTERIOR:</strong> ${r[12] || '-'} / ${r[13] || '-'}</div>
-          <div class="md:col-span-2"><strong class="text-slate-500">DIRECCIÓN COMPLETA:</strong> ${r[11] || '-'}</div>
-          <div><strong class="text-slate-500">DISTRITO / PROVINCIA:</strong> ${r[14] || '-'}, ${r[15] || '-'}</div>
-          <div><strong class="text-slate-500">DEPARTAMENTO:</strong> ${r[16] || '-'}</div>
-          <div><strong class="text-slate-500">LATITUD Y:</strong> ${r[17] || '-'}</div>
-          <div><strong class="text-slate-500">LONGITUD X:</strong> ${r[18] || '-'}</div>
+          <div><strong class="text-slate-500">TIPO VIVIENDA:</strong> ${r[11] || '-'}</div>
+          <div><strong class="text-slate-500">PISO / INTERIOR:</strong> ${r[13] || '-'} / ${r[14] || '-'}</div>
+          <div class="md:col-span-2"><strong class="text-slate-500">DIRECCIÓN COMPLETA:</strong> ${r[12] || '-'}</div>
+          <div><strong class="text-slate-500">DISTRITO / PROVINCIA:</strong> ${r[15] || '-'}, ${r[16] || '-'}</div>
+          <div><strong class="text-slate-500">DEPARTAMENTO:</strong> ${r[17] || '-'}</div>
+          <div><strong class="text-slate-500">LATITUD Y:</strong> ${r[18] || '-'}</div>
+          <div><strong class="text-slate-500">LONGITUD X:</strong> ${r[19] || '-'}</div>
 
           <div class="md:col-span-2 border-t pt-2 mt-1 font-bold text-slate-800 uppercase text-[11px] tracking-wider">Producto & Plan</div>
-          <div><strong class="text-slate-500">ATAQUE:</strong> ${r[19] || '-'}</div>
-          <div><strong class="text-slate-500">OFERTA:</strong> ${r[20] || '-'}</div>
-          <div><strong class="text-slate-500">PRECIO:</strong> <span class="font-bold" style="color: #FF5A0A;">${r[21] || '-'}</span></div>
+          <div><strong class="text-slate-500">ATAQUE:</strong> ${r[20] || '-'}</div>
+          <div><strong class="text-slate-500">OFERTA:</strong> ${r[21] || '-'}</div>
+          <div><strong class="text-slate-500">PRECIO:</strong> <span class="font-bold" style="color: #FF5A0A;">${r[22] || '-'}</span></div>
 
           <div class="md:col-span-2 border-t pt-2 mt-1 font-bold text-slate-800 uppercase text-[11px] tracking-wider">Estado & Cruce Operativo</div>
           <div><strong class="text-slate-500">ESTADO:</strong> <span class="px-2.5 py-0.5 rounded font-bold ${estadoBadgeClass}">${estadoVal}</span></div>
-          <div><strong class="text-slate-500">TÉCNICO:</strong> ${r[23] || '-'}</div>
-          <div class="md:col-span-2"><strong class="text-slate-500">OBSERVACIONES:</strong> ${r[24] || '-'}</div>
+          <div><strong class="text-slate-500">TÉCNICO:</strong> ${r[24] || '-'}</div>
+          <div class="md:col-span-2"><strong class="text-slate-500">OBSERVACIONES:</strong> ${r[25] || '-'}</div>
         </div>
       `;
       openModal('viewDetailModal');
